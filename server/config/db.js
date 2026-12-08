@@ -19,6 +19,7 @@ function buildPoolConfig(includeDatabase = true) {
       ...(includeDatabase ? { database: url.pathname.replace(/^\//, '') } : {}),
       waitForConnections: true,
       connectionLimit: 5,
+      connectTimeout: 20000,
       queueLimit: 0,
       decimalNumbers: true,
       ...(useSsl
