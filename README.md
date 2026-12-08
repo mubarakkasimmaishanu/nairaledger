@@ -81,7 +81,6 @@ pantera-transaction-platform/
 
 ```bash
 npm install
-npm --prefix client install
 ```
 
 ### 2. Configure Environment Variables

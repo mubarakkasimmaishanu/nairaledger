@@ -6,10 +6,10 @@
   "scripts": {
     "server": "node server/index.js",
     "server:watch": "node --watch server/index.js",
-    "client": "npm --prefix client run dev",
+    "client": "vite",
     "dev": "concurrently -n API,WEB -c cyan,green \"npm run server:watch\" \"npm run client\"",
     "seed": "node server/db/seed.js",
-    "build": "npm --prefix client install && npm --prefix client run build",
+    "build": "vite build",
     "start": "node server/index.js",
     "test": "node --test server/tests/api.test.js"
   },
@@ -22,10 +22,14 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.5"
   },
   "engines": {
     "node": ">=18.0.0"

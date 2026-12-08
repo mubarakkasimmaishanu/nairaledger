@@ -41,7 +41,7 @@ app.all('/api/*', (req, _res, next) => {
 });
 
 // Serve production Vite build when running as a unified Node server
-const clientDist = path.resolve(__dirname, '../client/dist');
+const clientDist = path.resolve(__dirname, '../dist');
 if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
   app.get('*', (_req, res) => {
