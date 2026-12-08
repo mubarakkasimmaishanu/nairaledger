@@ -1,7 +1,7 @@
 {
   "name": "pantera-transaction-platform",
   "version": "1.0.0",
-  "description": "Full-Stack Mini Transaction Management Platform — Node.js, Express, MySQL & React",
+  "description": "Mini transaction management platform built with React, Node.js, Express, and MySQL",
   "main": "server/index.js",
   "scripts": {
     "server": "node server/index.js",

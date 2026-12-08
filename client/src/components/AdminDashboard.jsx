@@ -73,7 +73,6 @@ export default function AdminDashboard({ activeTab, onToast }) {
 
   return (
     <div className="stack-lg">
-      {/* Single Unified Admin Overview Card */}
       <section className="wallet-hero-card" aria-label="Platform summary">
         <IconStarMark />
 

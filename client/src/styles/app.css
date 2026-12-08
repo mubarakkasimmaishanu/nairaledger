@@ -225,7 +225,6 @@ button, input, select {
   gap: 1.1rem;
 }
 
-/* Single Unified Lime Wallet Stat Card */
 .wallet-hero-card {
   background: var(--lime);
   border-radius: 24px;
@@ -727,32 +726,6 @@ button, input, select {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.demo-strip {
-  margin-top: 1.15rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.demo-chip {
-  border: 0;
-  background: var(--soft);
-  color: var(--ink-soft);
-  padding: 0.28rem 0.68rem;
-  border-radius: var(--radius-pill);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.demo-chip:hover {
-  background: var(--lime);
-  color: var(--forest);
 }
 
 .modal-overlay {

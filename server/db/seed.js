@@ -41,7 +41,7 @@ async function seed() {
 
     const [existing] = await conn.execute('SELECT COUNT(*) AS count FROM users');
     if (existing[0].count > 0) {
-      console.log('[Seed] Demo accounts already exist — skipping duplicate seed.');
+      console.log('[Seed] Users already exist, skipping seed.');
       return;
     }
 
@@ -75,7 +75,6 @@ async function seed() {
       [adminId, mubarakId, aminaId]
     );
 
-    // Seed realistic ledger history whose balances reconcile 100% mathematically
     await conn.execute(
       `INSERT INTO transactions
         (reference, idempotency_key, type, status, amount, currency, channel, sender_user_id, recipient_user_id,

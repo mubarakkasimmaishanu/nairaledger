@@ -27,21 +27,6 @@ export default function AuthScreen() {
     }
   };
 
-  const quickSignIn = async (demoEmail, demoPassword) => {
-    setError('');
-    setMode('login');
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setSubmitting(true);
-    try {
-      await login(demoEmail, demoPassword);
-    } catch (err) {
-      setError(err.message || 'Sign in failed. Ensure MySQL is running and seeded.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <div className="auth-screen">
       <div className="auth-panel">
@@ -52,8 +37,8 @@ export default function AuthScreen() {
         </h1>
         <p className="auth-desc">
           {mode === 'login'
-            ? 'Sign in to manage your wallet, transfers, and transactions.'
-            : 'Register to open a personal NGN wallet account.'}
+            ? 'Sign in to view your wallet and transactions.'
+            : 'Register to open a personal NGN wallet.'}
         </p>
 
         <div className="mode-switch" role="tablist">
@@ -126,7 +111,7 @@ export default function AuthScreen() {
               className="field-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === 'register' ? 'Min 8 characters (letter + number)' : '••••••••'}
+              placeholder={mode === 'register' ? 'At least 8 characters' : '••••••••'}
             />
           </div>
 
@@ -143,36 +128,6 @@ export default function AuthScreen() {
                 : 'Create Account'}
           </button>
         </form>
-
-        <div className="demo-strip">
-          <span style={{ fontSize: '11.5px', color: 'var(--muted)', marginRight: '0.2rem' }}>
-            Demo:
-          </span>
-          <button
-            type="button"
-            disabled={submitting}
-            className="demo-chip"
-            onClick={() => quickSignIn('mubarak@pantera.demo', 'User@1234')}
-          >
-            User 1
-          </button>
-          <button
-            type="button"
-            disabled={submitting}
-            className="demo-chip"
-            onClick={() => quickSignIn('amina@pantera.demo', 'User@1234')}
-          >
-            User 2
-          </button>
-          <button
-            type="button"
-            disabled={submitting}
-            className="demo-chip"
-            onClick={() => quickSignIn('admin@pantera.demo', 'Admin@1234')}
-          >
-            Admin
-          </button>
-        </div>
       </div>
     </div>
   );

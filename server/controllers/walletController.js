@@ -166,7 +166,6 @@ const simulateDeposit = asyncHandler(async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // Idempotency guard: prevent duplicate funding on network retries / double clicks
     if (idempotencyKey) {
       const [existingTx] = await conn.execute(
         'SELECT * FROM transactions WHERE idempotency_key = ? AND recipient_user_id = ? LIMIT 1',
@@ -187,7 +186,6 @@ const simulateDeposit = asyncHandler(async (req, res) => {
       }
     }
 
-    // Exclusive row lock on target wallet
     const [walletRows] = await conn.execute(
       'SELECT id, account_number, balance, currency FROM wallets WHERE user_id = ? FOR UPDATE',
       [userId]
@@ -266,7 +264,6 @@ const transferFunds = asyncHandler(async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // Idempotency guard against duplicate P2P transfer submissions
     if (idempotencyKey) {
       const [existingTx] = await conn.execute(
         'SELECT * FROM transactions WHERE idempotency_key = ? AND sender_user_id = ? LIMIT 1',
@@ -287,7 +284,6 @@ const transferFunds = asyncHandler(async (req, res) => {
       }
     }
 
-    // Resolve recipient user & wallet ID
     const [recipientLookup] = await conn.execute(
       `SELECT u.id AS user_id, u.full_name, u.email, u.status, w.id AS wallet_id, w.account_number
        FROM users u
@@ -321,7 +317,7 @@ const transferFunds = asyncHandler(async (req, res) => {
     const senderWalletId = senderLookup[0].wallet_id;
     const recipientWalletId = recipientInfo.wallet_id;
 
-    // Deadlock-free locking: always lock wallet rows in ascending primary-key order
+    // Lock both wallets in ascending ID order to avoid deadlocks
     const [lockedWallets] = await conn.execute(
       `SELECT id, user_id, account_number, currency, balance
        FROM wallets

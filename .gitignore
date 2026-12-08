@@ -1,9 +1,6 @@
 node_modules/
-client/node_modules/
 dist/
-client/dist/
 .env
 .env.local
 .vercel/
 *.log
-DEPLOYMENT_AND_DEFENSE_GUIDE.md

@@ -91,7 +91,6 @@ export default function UserDashboard({ onToast }) {
 
   return (
     <div className="stack-lg">
-      {/* Single Unified Wallet Stat Card (Lime Design + Balance + Summaries + Actions) */}
       <section className="wallet-hero-card" aria-label="Wallet balance and summary">
         <IconStarMark />
 
@@ -179,7 +178,6 @@ export default function UserDashboard({ onToast }) {
         </div>
       </section>
 
-      {/* Recent Transactions & Transaction History */}
       <section className="card" aria-label="Recent transactions">
         <div className="section-head">
           <div>
