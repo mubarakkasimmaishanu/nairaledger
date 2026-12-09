@@ -2,8 +2,8 @@
 
 Full-stack wallet and transaction management platform built with React, Node.js, Express, and MySQL.
 
-- **Live App:** https://pantera-transaction-platform-client.vercel.app
-- **Repository:** https://github.com/mubarakkasimmaishanu/pantera-transaction-platform
+- **Live App:** https://nairaledger.vercel.app
+- **Repository:** https://github.com/mubarakkasimmaishanu/nairaledger
 
 ## Demo Login Credentials
 
@@ -21,8 +21,8 @@ Requirements: Node.js 18+ and MySQL 8.0+ (or MariaDB 10.4+).
 
 1. Clone the repository and install packages:
    ```bash
-   git clone https://github.com/mubarakkasimmaishanu/pantera-transaction-platform.git
-   cd pantera-transaction-platform
+   git clone https://github.com/mubarakkasimmaishanu/nairaledger.git
+   cd nairaledger
    npm install
    ```
 2. Copy `.env.example` to `.env` and update your MySQL credentials:
