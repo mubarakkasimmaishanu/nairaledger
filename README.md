@@ -2,7 +2,7 @@
 
 Full-stack wallet and transaction management platform built with React, Node.js, Express, and MySQL.
 
-- **Live App:** https://nairaledger.vercel.app
+- **Live App:** https://nairaledger-wallet.vercel.app
 - **Repository:** https://github.com/mubarakkasimmaishanu/nairaledger
 
 ## Demo Login Credentials
