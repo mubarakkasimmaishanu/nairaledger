@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const { pool } = require('../config/db');
 const { AppError, asyncHandler } = require('./errorHandler');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'pantera_dev_jwt_secret_change_in_production_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'nairaledger_dev_jwt_secret_change_in_production';
 
 function signToken(user) {
   return jwt.sign(

@@ -40,7 +40,7 @@ function buildPoolConfig(includeDatabase = true) {
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    ...(includeDatabase ? { database: process.env.DB_NAME || 'pantera_transactions' } : {}),
+    ...(includeDatabase ? { database: process.env.DB_NAME || 'nairaledger' } : {}),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,

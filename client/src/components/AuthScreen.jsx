@@ -30,7 +30,7 @@ export default function AuthScreen() {
   return (
     <div className="auth-screen">
       <div className="auth-panel">
-        <div className="auth-brand-pill">Pantera Wallet</div>
+        <div className="auth-brand-pill">NairaLedger</div>
 
         <h1 className="auth-heading">
           {mode === 'login' ? 'Welcome back' : 'Create your account'}

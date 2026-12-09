@@ -7,7 +7,7 @@ const { buildPoolConfig } = require('../config/db');
 async function seed() {
   const dbName = process.env.DATABASE_URL
     ? new URL(process.env.DATABASE_URL).pathname.replace(/^\//, '')
-    : process.env.DB_NAME || 'pantera_transactions';
+    : process.env.DB_NAME || 'nairaledger';
 
   console.log(`[Seed] Connecting to MySQL server to ensure database "${dbName}" exists...`);
   try {
@@ -52,15 +52,15 @@ async function seed() {
 
     const [adminRes] = await conn.execute(
       `INSERT INTO users (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')`,
-      ['Pantera System Admin', 'admin@pantera.demo', adminHash]
+      ['NairaLedger Admin', 'admin@nairaledger.demo', adminHash]
     );
     const [mubarakRes] = await conn.execute(
       `INSERT INTO users (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'user', 'active')`,
-      ['Mubarak Kasim', 'mubarak@pantera.demo', userHash]
+      ['Mubarak Kasim', 'mubarak@nairaledger.demo', userHash]
     );
     const [aminaRes] = await conn.execute(
       `INSERT INTO users (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'user', 'active')`,
-      ['Amina Yusuf', 'amina@pantera.demo', userHash]
+      ['Amina Yusuf', 'amina@nairaledger.demo', userHash]
     );
 
     const adminId = adminRes.insertId;
@@ -80,19 +80,19 @@ async function seed() {
         (reference, idempotency_key, type, status, amount, currency, channel, sender_user_id, recipient_user_id,
          sender_balance_before, sender_balance_after, recipient_balance_before, recipient_balance_after, narration)
        VALUES
-        ('PTX-20261207-SEED0001', 'seed-idem-1', 'deposit', 'completed', 250000.00, 'NGN', 'bank_transfer', NULL, ?, NULL, NULL, 0.00, 250000.00, 'Initial treasury funding'),
-        ('PTX-20261207-SEED0002', 'seed-idem-2', 'deposit', 'completed', 175000.00, 'NGN', 'bank_transfer', NULL, ?, NULL, NULL, 0.00, 175000.00, 'Wallet deposit via NIP transfer'),
-        ('PTX-20261207-SEED0003', 'seed-idem-3', 'deposit', 'completed', 52500.00, 'NGN', 'card', NULL, ?, NULL, NULL, 0.00, 52500.00, 'Card funding simulation'),
-        ('PTX-20261208-SEED0004', 'seed-idem-4', 'transfer', 'completed', 42000.00, 'NGN', 'internal', ?, ?, 175000.00, 133000.00, 52500.00, 94500.00, 'UI/UX sprint milestone settlement'),
-        ('PTX-20261208-SEED0005', 'seed-idem-5', 'transfer', 'completed', 12500.00, 'NGN', 'internal', ?, ?, 94500.00, 82000.00, 133000.00, 145500.00, 'Shared cloud hosting reimbursement')`,
+        ('NLG-20261207-SEED0001', 'seed-idem-1', 'deposit', 'completed', 250000.00, 'NGN', 'bank_transfer', NULL, ?, NULL, NULL, 0.00, 250000.00, 'Initial treasury funding'),
+        ('NLG-20261207-SEED0002', 'seed-idem-2', 'deposit', 'completed', 175000.00, 'NGN', 'bank_transfer', NULL, ?, NULL, NULL, 0.00, 175000.00, 'Wallet deposit via NIP transfer'),
+        ('NLG-20261207-SEED0003', 'seed-idem-3', 'deposit', 'completed', 52500.00, 'NGN', 'card', NULL, ?, NULL, NULL, 0.00, 52500.00, 'Card funding simulation'),
+        ('NLG-20261208-SEED0004', 'seed-idem-4', 'transfer', 'completed', 42000.00, 'NGN', 'internal', ?, ?, 175000.00, 133000.00, 52500.00, 94500.00, 'UI/UX sprint milestone settlement'),
+        ('NLG-20261208-SEED0005', 'seed-idem-5', 'transfer', 'completed', 12500.00, 'NGN', 'internal', ?, ?, 94500.00, 82000.00, 133000.00, 145500.00, 'Shared cloud hosting reimbursement')`,
       [adminId, mubarakId, aminaId, mubarakId, aminaId, aminaId, mubarakId]
     );
 
     await conn.commit();
     console.log('[Seed] Demo accounts & ledger seeded successfully!');
-    console.log('  Admin -> admin@pantera.demo   / Admin@1234 (Acct: 1000000001)');
-    console.log('  User1 -> mubarak@pantera.demo / User@1234  (Acct: 2048591023)');
-    console.log('  User2 -> amina@pantera.demo   / User@1234  (Acct: 2093847561)');
+    console.log('  Admin -> admin@nairaledger.demo   / Admin@1234 (Acct: 1000000001)');
+    console.log('  User1 -> mubarak@nairaledger.demo / User@1234  (Acct: 2048591023)');
+    console.log('  User2 -> amina@nairaledger.demo   / User@1234  (Acct: 2093847561)');
   } catch (err) {
     await conn.rollback().catch(() => {});
     console.error('[Seed] Failed:', err.message);

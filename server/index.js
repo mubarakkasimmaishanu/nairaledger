@@ -5,5 +5,5 @@ const app = require('./app');
 const PORT = Number(process.env.PORT || 4000);
 
 app.listen(PORT, () => {
-  console.log(`[API] Pantera Transaction Platform server listening on http://localhost:${PORT}`);
+  console.log(`[API] NairaLedger server listening on http://localhost:${PORT}`);
 });

@@ -1,14 +1,14 @@
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export function getToken() {
-  return localStorage.getItem('pantera_token');
+  return localStorage.getItem('nairaledger_token');
 }
 
 export function setToken(token) {
   if (token) {
-    localStorage.setItem('pantera_token', token);
+    localStorage.setItem('nairaledger_token', token);
   } else {
-    localStorage.removeItem('pantera_token');
+    localStorage.removeItem('nairaledger_token');
   }
 }
 

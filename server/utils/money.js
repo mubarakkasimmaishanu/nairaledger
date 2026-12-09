@@ -20,7 +20,7 @@ function generateAccountNumber() {
 function generateTxReference() {
   const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const randPart = crypto.randomBytes(4).toString('hex').toUpperCase();
-  return `PTX-${datePart}-${randPart}`;
+  return `NLG-${datePart}-${randPart}`;
 }
 
 module.exports = {

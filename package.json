@@ -1,7 +1,7 @@
 {
-  "name": "pantera-transaction-platform",
+  "name": "nairaledger",
   "version": "1.0.0",
-  "description": "Mini transaction management platform built with React, Node.js, Express, and MySQL",
+  "description": "NairaLedger - Full-stack wallet and transaction management platform built with React, Node.js, Express, and MySQL",
   "main": "server/index.js",
   "scripts": {
     "server": "node server/index.js",

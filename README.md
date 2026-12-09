@@ -1,6 +1,6 @@
-# Mini Transaction Management Platform
+# NairaLedger
 
-Full-stack transaction management application built with React, Node.js, Express, and MySQL.
+Full-stack wallet and transaction management platform built with React, Node.js, Express, and MySQL.
 
 - **Live App:** https://pantera-transaction-platform-client.vercel.app
 - **Repository:** https://github.com/mubarakkasimmaishanu/pantera-transaction-platform
@@ -11,9 +11,9 @@ You can register a new user account directly on the app, or sign in with the see
 
 | Role | Email | Password | Account Number |
 |---|---|---|---|
-| Admin | `admin@pantera.demo` | `Admin@1234` | `1000000001` |
-| User 1 | `mubarak@pantera.demo` | `User@1234` | `2048591023` |
-| User 2 | `amina@pantera.demo` | `User@1234` | `2093847561` |
+| Admin | `admin@nairaledger.demo` | `Admin@1234` | `1000000001` |
+| User 1 | `mubarak@nairaledger.demo` | `User@1234` | `2048591023` |
+| User 2 | `amina@nairaledger.demo` | `User@1234` | `2093847561` |
 
 ## Setup Instructions
 
